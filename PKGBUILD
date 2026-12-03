@@ -43,48 +43,33 @@ source=(
 )
 sha256sums=('370603b8d973f4c02cd68ff2b815859c0f71878a57075cf2758015ceb7fc7990')
 
-prepare() {
-  ln -sf "${_pkgname}-${pkgver}" llama.cpp
-}
+# prepare() {
+#   ln -sf "${_pkgname}-${pkgver}" llama.cpp
+# }
 build() {
-  if [[ -z "${NVCC_CCBIN}" ]]; then
-    source /etc/profile
-  fi
-  local _cmake_options=(
-    -G Ninja
-    -B build
-    -S "${_pkgname}"
-    -DCMAKE_BUILD_TYPE=Release
-    -DCMAKE_INSTALL_PREFIX='/usr'
-    -DBUILD_SHARED_LIBS=ON
-    -DLLAMA_BUILD_TESTS=OFF
-    -DLLAMA_USE_SYSTEM_GGML=OFF
-    -DLLAMA_BUILD_UI=ON
-    -DLLAMA_USE_PREBUILT_UI=OFF
-    -DGGML_ALL_WARNINGS=OFF
-    -DGGML_ALL_WARNINGS_3RD_PARTY=OFF
-    -DGGML_BUILD_EXAMPLES=OFF
-    -DGGML_BUILD_TESTS=OFF
-    -DGGML_LTO=ON
-    -DGGML_RPC=ON
-    -DGGML_CUDA=ON
-    -DGGML_CUDA_FA_ALL_QUANTS=ON
-    -DGGML_CUDNN=ON
-    -DLLAMA_BUILD_NUMBER="${pkgver#b}"
-    -Wno-dev
-  )
-  
-  _cmake_options+=(
-    -DGGML_BACKEND_DL=ON
-    -DGGML_CPU_ALL_VARIANTS=ON
+  cmake -G Ninja \
+    -B build \
+    -S "${_pkgname}" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX='/usr' \
+    -DBUILD_SHARED_LIBS=ON \
+    -DLLAMA_BUILD_TESTS=OFF \
+    -DLLAMA_USE_SYSTEM_GGML=OFF \
+    -DLLAMA_BUILD_UI=ON \
+    -DLLAMA_USE_PREBUILT_UI=OFF \
+    -DGGML_ALL_WARNINGS=OFF \
+    -DGGML_ALL_WARNINGS_3RD_PARTY=OFF \
+    -DGGML_BUILD_EXAMPLES=OFF \
+    -DGGML_BUILD_TESTS=OFF \
+    -DGGML_LTO=ON \
+    -DGGML_RPC=ON \
+    -DGGML_CUDA=ON \
+    -DGGML_CUDA_FA_ALL_QUANTS=ON \
+    -DGGML_CUDNN=ON \
+    -Wno-dev \
+    -DGGML_BACKEND_DL=ON \
+    -DGGML_CPU_ALL_VARIANTS=ON \
     -DGGML_NATIVE=OFF
-  )
-  # Allow user-specified additional flags
-  if [[ -n "$LLAMA_BUILD_EXTRA_ARGS" ]]; then
-    echo "Applied custom CMake build args: $LLAMA_BUILD_EXTRA_ARGS"
-    _cmake_options+=($LLAMA_BUILD_EXTRA_ARGS)
-  fi
-  cmake "${_cmake_options[@]}"
   cmake --build build -- -j $(nproc)
 }
 
@@ -93,5 +78,4 @@ package() {
 
   install -Dm644 "${_pkgname}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
-# vim:set ts=2 sw=2 et:
 
