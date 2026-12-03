@@ -3,7 +3,6 @@
 # Contributor: envolution
 
 pkgname=llama.cpp-cuda
-_pkgname=${pkgname%%-cuda}
 pkgver=1.1.0 # renovate: datasource=github-releases depName=ggml-org/llama.cpp
 pkgrel=2
 pkgdesc="Port of Facebook's LLaMA model in C/C++ (with NVIDIA CUDA optimizations)"
@@ -47,9 +46,10 @@ sha256sums=('370603b8d973f4c02cd68ff2b815859c0f71878a57075cf2758015ceb7fc7990')
 #   ln -sf "${_pkgname}-${pkgver}" llama.cpp
 # }
 build() {
+  cd "llama.cpp-${pkgver}"
   cmake -G Ninja \
     -B build \
-    -S "${_pkgname}" \
+    -S . \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX='/usr' \
     -DBUILD_SHARED_LIBS=ON \
@@ -74,8 +74,9 @@ build() {
 }
 
 package() {
+  cd "llama.cpp-${pkgver}"
   DESTDIR="${pkgdir}" cmake --install build
 
-  install -Dm644 "${_pkgname}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
