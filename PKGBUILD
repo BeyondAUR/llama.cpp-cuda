@@ -3,7 +3,7 @@
 # Contributor: envolution
 
 pkgname=llama.cpp-cuda
-pkgver=1.1.0 # renovate: datasource=github-releases depName=ggml-org/llama.cpp
+pkgver=1.1.1 # renovate: datasource=github-releases depName=ggml-org/llama.cpp
 pkgrel=2
 pkgdesc="Port of Facebook's LLaMA model in C/C++ (with NVIDIA CUDA optimizations)"
 arch=(x86_64 armv7h aarch64)
@@ -40,7 +40,7 @@ options=(lto !debug)
 source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/ggml-org/llama.cpp/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('370603b8d973f4c02cd68ff2b815859c0f71878a57075cf2758015ceb7fc7990')
+sha256sums=('fc070bab744397dba8bff7caf1b14346ff6305418da6a456ac5b74e293e4ed7b')
 
 # prepare() {
 #   ln -sf "${_pkgname}-${pkgver}" llama.cpp
